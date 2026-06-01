@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Very Important Question 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blush: #f9e0e8;
+    --rose: #e8879e;
+    --deep-rose: #c45a77;
+    --cream: #fdf6f0;
+    --gold: #d4a852;
+    --soft-gold: #f5e6c8;
+    --text-dark: #3a2a30;
+    --text-mid: #7a5060;
+    --text-light: #b08898;
+    --white: #fff;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--cream);
+    font-family: 'Lato', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* Floating petals background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 20%, #fde8f0 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 80%, #fce8d5 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, #fff8f0 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .petals-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -60px;
+    width: 16px;
+    height: 22px;
+    background: var(--blush);
+    border-radius: 80% 0 80% 0;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  .petal:nth-child(odd) {
+    background: #f5ccd8;
+    border-radius: 0 80% 0 80%;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateX(0) rotate(0deg);   opacity: 0; top: -60px; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateX(80px) rotate(360deg); top: 110vh; opacity: 0; }
+  }
+
+  /* Page wrapper */
+  .wrapper {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+  }
+
+  /* Envelope intro */
+  .envelope-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  .envelope {
+    width: 120px;
+    height: 80px;
+    background: var(--white);
+    border-radius: 6px;
+    border: 2px solid var(--rose);
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(200, 80, 110, 0.18);
+    transition: transform 0.2s;
+  }
+
+  .envelope:hover { transform: scale(1.07); }
+
+  .envelope::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-top: 42px solid var(--rose);
+  }
+
+  .envelope::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 42px solid #f9c4d4;
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: -2px; left: -2px; right: -2px;
+    height: 0;
+    border-left: 62px solid transparent;
+    border-right: 62px solid transparent;
+    border-top: 44px solid var(--white);
+    z-index: 2;
+    transform-origin: top center;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    border-top-color: #fde9f1;
+  }
+
+  .envelope.open .envelope-flap {
+    transform: rotateX(-180deg);
+  }
+
+  .envelope-seal {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px; height: 28px;
+    background: var(--gold);
+    border-radius: 50%;
+    z-index: 3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(180, 130, 50, 0.35);
+    transition: opacity 0.3s;
+  }
+
+  .envelope.open .envelope-seal { opacity: 0; pointer-events: none; }
+
+  .envelope-hint {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    animation: pulse-hint 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-hint {
+    0%, 100% { opacity: 0.5; }
+    50%       { opacity: 1; }
+  }
+
+  /* Main card */
+  .card {
+    background: var(--white);
+    border-radius: 24px;
+    border: 1.5px solid #f2c4d3;
+    max-width: 560px;
+    width: 100%;
+    padding: 3rem 3.5rem;
+    box-shadow: 0 20px 60px rgba(200, 80, 110, 0.1), 0 4px 16px rgba(200, 80, 110, 0.08);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: #fde8f3;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: #fef0e0;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .card-inner { position: relative; z-index: 1; }
+
+  /* Date badge */
+  .date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--soft-gold);
+    border: 1.5px solid var(--gold);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: #8a6020;
+    margin-bottom: 1.6rem;
+    text-transform: uppercase;
+  }
+
+  .date-badge-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* Heading */
+  .heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    line-height: 1.2;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .heading em {
+    color: var(--deep-rose);
+    font-style: italic;
+  }
+
+  .subheading {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.8rem 0;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #f2c4d3, transparent);
+  }
+
+  .divider-heart { color: var(--rose); font-size: 14px; }
+
+  /* Body text */
+  .message {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--text-mid);
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .message strong {
+    font-weight: 400;
+    color: var(--deep-rose);
+  }
+
+  /* Countdown */
+  .countdown {
+    background: var(--blush);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .countdown-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-light);
+    margin-bottom: 4px;
+  }
+
+  .countdown-units {
+    display: flex;
+    gap: 12px;
+  }
+
+  .countdown-unit {
+    text-align: center;
+  }
+
+  .countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--deep-rose);
+    line-height: 1;
+    display: block;
+  }
+
+  .countdown-unit-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    margin-top: 3px;
+    display: block;
+  }
+
+  .countdown-sep {
+    font-family: 'Playfair Display', serif;
+    color: var(--rose);
+    font-size: 1.4rem;
+    margin-top: -4px;
+  }
+
+  /* Buttons */
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .btn:hover::after { opacity: 1; }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-yes {
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color: var(--white);
+    box-shadow: 0 8px 24px rgba(200, 80, 110, 0.35);
+  }
+
+  .btn-yes:hover {
+    box-shadow: 0 12px 32px rgba(200, 80, 110, 0.5);
+    transform: translateY(-2px) scale(1.01);
+  }
+
+  .btn-no {
+    background: transparent;
+    color: var(--text-light);
+    border: 1.5px solid #e8c8d4;
+    transition: all 0.25s;
+  }
+
+  .btn-no:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+    background: #fff5f8;
+  }
+
+  /* Response screens */
+  .screen {
+    display: none;
+    text-align: center;
+    padding: 1rem 0;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  .screen.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .response-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    animation: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes bounce-in {
+    0%   { transform: scale(0); opacity: 0; }
+    60%  { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .response-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+  }
+
+  .response-text {
+    font-size: 1rem;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-back {
+    background: transparent;
+    border: 1.5px solid #e8c8d4;
+    color: var(--text-light);
+    padding: 0.6rem 1.8rem;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-back:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+    background: #fff5f8;
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 10px;
+    top: -20px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: confetti-fall 2.5s ease-in forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @keyframes confetti-fall {
+    0%   { top: -20px; opacity: 1; transform: rotate(0deg) translateX(0); }
+    100% { top: 110vh; opacity: 0; transform: rotate(720deg) translateX(var(--drift)); }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .card { padding: 2rem 1.5rem; }
+    .heading { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-container" id="petals"></div>
+
+<div class="wrapper">
+
+  <!-- Envelope (shown first) -->
+  <div class="envelope-scene" id="envelopeScene">
+    <div class="envelope" id="envelope" onclick="openEnvelope()" title="Open me!">
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">💌</div>
+    </div>
+    <p class="envelope-hint">tap to open</p>
+  </div>
+
+  <!-- Main card (hidden until envelope opened) -->
+  <div class="card" id="mainCard">
+    <div class="card-inner">
+
+      <!-- Default view -->
+      <div id="questionView">
+        <div class="date-badge">
+          <span class="date-badge-dot"></span>
+          May 15th
+        </div>
+
+        <h1 class="heading">A question<br>for <em>you</em>…</h1>
+        <p class="subheading">Please read carefully ✨</p>
+
+        <div class="divider">
+          <span class="divider-line"></span>
+          <span class="divider-heart">♥</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <p class="message">
+          I've been meaning to ask you something, and I figured a letter felt right for a moment like this.<br><br>
+          I want to know if you're available on <strong>May the 15th</strong> to go out on what I can only describe as the <strong>most amazing date of your life</strong>.<br><br>
+          Now, the details of the date remain to be revealed… depending entirely on your answer. 😊
+        </p>
+
+        <!-- Countdown -->
+        <div class="countdown">
+          <div>
+            <p class="countdown-label">May 15th is in</p>
+            <div class="countdown-units" id="countdown">
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-days">—</span>
+                <span class="countdown-unit-label">days</span>
+              </div>
+              <span class="countdown-sep">·</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-hours">—</span>
+                <span class="countdown-unit-label">hours</span>
+              </div>
+              <span class="countdown-sep">·</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-mins">—</span>
+                <span class="countdown-unit-label">mins</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="buttons" style="position:relative; min-height: 110px;">
+          <button class="btn btn-yes" onclick="respond('yes')">
+            Yes, I'm absolutely free! 🌸
+          </button>
+          <button class="btn btn-no" id="noBtn">
+            I might be busy…
+          </button>
+        </div>
+      </div>
+
+      <!-- Yes response -->
+      <div class="screen" id="yesScreen">
+        <span class="response-icon">🌹</span>
+        <h2 class="response-heading">This is wonderful news.</h2>
+        <p class="response-text">
+          I knew you'd say yes — or at least I hoped.<br>
+          Now that I know you're free, I get to plan something truly unforgettable.<br><br>
+          Get ready for <strong style="color: var(--deep-rose);">May 15th</strong>.<br>Details to follow very soon. 💌
+        </p>
+        <button class="btn-back" onclick="respond('back')">← Go back</button>
+      </div>
+
+      <!-- No response -->
+      <div class="screen" id="noScreen">
+        <span class="response-icon">🥺</span>
+        <h2 class="response-heading">Oh no…</h2>
+        <p class="response-text">
+          I completely understand — life gets busy.<br>
+          But just so you know… I'm going to check back in.<br><br>
+          Because some things are worth rescheduling for. 🌷
+        </p>
+        <button class="btn-back" onclick="respond('back')">← Let me reconsider</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Generate petals
+  const petalContainer = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.opacity = 0;
+    petalContainer.appendChild(p);
+  }
+
+  // Countdown to May 15 of the current or next year
+  function updateCountdown() {
+    const now = new Date();
+    let target = new Date(now.getFullYear(), 4, 15, 0, 0, 0);
+    if (now > target) target = new Date(now.getFullYear() + 1, 4, 15, 0, 0, 0);
+    const diff = target - now;
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    document.getElementById('cd-days').textContent  = days;
+    document.getElementById('cd-hours').textContent = hours;
+    document.getElementById('cd-mins').textContent  = mins;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 30000);
+
+  // Open envelope
+  function openEnvelope() {
+    const env = document.getElementById('envelope');
+    const hint = document.querySelector('.envelope-hint');
+    env.classList.add('open');
+    hint.textContent = '✉️ opening…';
+    setTimeout(() => {
+      document.getElementById('envelopeScene').style.transition = 'opacity 0.5s';
+      document.getElementById('envelopeScene').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('envelopeScene').style.display = 'none';
+        const card = document.getElementById('mainCard');
+        card.classList.add('visible');
+      }, 500);
+    }, 800);
+  }
+
+  // --- Runaway "No" button ---
+  const noBtn = document.getElementById('noBtn');
+  let escapeCount = 0;
+  const taunts = [
+    "Nope! 🏃",
+    "Too slow! 😜",
+    "Nice try~ 💨",
+    "Catch me! 🌸",
+    "Not today! 🙈",
+    "You can't! 🎀",
+    "Hehe~ 😂",
+  ];
+
+  function moveNoBtn() {
+    const card = document.getElementById('mainCard');
+    const cardRect = card.getBoundingClientRect();
+    const btnW = noBtn.offsetWidth || 200;
+    const btnH = noBtn.offsetHeight || 48;
+
+    const pad = 24;
+    const maxX = cardRect.width - btnW - pad * 2;
+    const maxY = cardRect.height - btnH - pad * 2;
+
+    let newX, newY, attempts = 0;
+    const curX = parseFloat(noBtn.style.left) || 0;
+    const curY = parseFloat(noBtn.style.top) || 0;
+    do {
+      newX = pad + Math.random() * Math.max(0, maxX);
+      newY = pad + Math.random() * Math.max(0, maxY);
+      attempts++;
+    } while (attempts < 20 && Math.abs(newX - curX) < 60 && Math.abs(newY - curY) < 40);
+
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top  = newY + 'px';
+    noBtn.style.width = 'auto';
+    noBtn.style.margin = '0';
+    noBtn.style.zIndex = '10';
+    noBtn.style.transition = 'left 0.22s cubic-bezier(0.34,1.56,0.64,1), top 0.22s cubic-bezier(0.34,1.56,0.64,1), transform 0.18s';
+
+    escapeCount++;
+    noBtn.textContent = taunts[Math.min(escapeCount - 1, taunts.length - 1)];
+
+    noBtn.style.transform = 'rotate(-8deg) scale(1.05)';
+    setTimeout(() => { noBtn.style.transform = 'rotate(0deg) scale(1)'; }, 220);
+  }
+
+  // Make the card-inner relatively positioned so the button can roam freely inside
+  const cardInner = document.querySelector('.card-inner');
+  cardInner.style.position = 'relative';
+
+  // On hover/touch — dodge away
+  noBtn.addEventListener('mouseenter', moveNoBtn);
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNoBtn(); }, { passive: false });
+  noBtn.addEventListener('click', moveNoBtn);
+
+  // Respond (yes only now)
+  function respond(answer) {
+    const qv = document.getElementById('questionView');
+    const yes = document.getElementById('yesScreen');
+    const no  = document.getElementById('noScreen');
+
+    if (answer === 'back') {
+      yes.classList.remove('visible');
+      no.classList.remove('visible');
+      // Reset no button
+      noBtn.style.position = '';
+      noBtn.style.left = '';
+      noBtn.style.top = '';
+      noBtn.style.width = '';
+      noBtn.style.margin = '';
+      noBtn.textContent = 'I might be busy…';
+      escapeCount = 0;
+      setTimeout(() => {
+        yes.classList.remove('active');
+        no.classList.remove('active');
+        qv.style.display = 'block';
+        qv.style.opacity = '0';
+        setTimeout(() => { qv.style.transition = 'opacity 0.4s'; qv.style.opacity = '1'; }, 20);
+      }, 400);
+      return;
+    }
+
+    qv.style.transition = 'opacity 0.3s';
+    qv.style.opacity = '0';
+    setTimeout(() => {
+      qv.style.display = 'none';
+      const screen = answer === 'yes' ? yes : no;
+      screen.classList.add('active');
+      setTimeout(() => screen.classList.add('visible'), 20);
+      if (answer === 'yes') launchConfetti();
+    }, 300);
+  }
+
+  // Confetti
+  function launchConfetti() {
+    const colors = ['#f9a8c0', '#f5c842', '#a8e6cf', '#f4b8e0', '#ffc8a2', '#c3b1e1'];
+    for (let i = 0; i < 60; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+        c.style.width = (6 + Math.random() * 8) + 'px';
+        c.style.height = (6 + Math.random() * 8) + 'px';
+        c.style.animationDelay = (Math.random() * 0.8) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3500);
+      }, i * 30);
+    }
+  }
+</script>
+</body>
+</html>
